@@ -104,6 +104,7 @@ export function getAllOverpassPresets(): OverpassPresetCategory[] {
 					{ key: "vineyard", query: "nwr[landuse=vineyard]", label: i18n.t("overpass-presets.vineyard") },
 					{ key: "windmill", query: "nwr[man_made=windmill]", label: i18n.t("overpass-presets.windmill") },
 					{ key: "watermill", query: "nwr[man_made=watermill]", label: i18n.t("overpass-presets.watermill") },
+					{ key: "xmasmarket", query: "nwr[\"xmas:feature\"=market]", label: i18n.t("overpass-presets.xmasmarket") },
 					{ key: "zoo", query: "nwr[tourism=zoo]", label: i18n.t("overpass-presets.zoo") },
 				],
 				[
