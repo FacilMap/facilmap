@@ -339,9 +339,6 @@
         "field-name": "Nimi",
         "field-type": "Tüüp",
         "field-delete": "Kustuta",
-        "field-type-dropdown": "Rippmenüü",
-        "field-type-checkbox": "Märkeruut",
-        "field-edit": "Muuda",
         "field-reorder": "Muuda järjekorda",
         "field-add": "Lisa",
         "default-shape": "Vaikimisi kuju",
@@ -354,7 +351,14 @@
         "field-type-textarea": "Tekstiala",
         "default-colour": "Vaikimisi värv"
     },
-    "edit-type-dropdown-dialog": {
+    "field-type-picker": {
+        "dropdown": "Rippmenüü",
+        "checkbox": "Märkeruut",
+        "input": "Tekstiväli",
+        "textarea": "Tekstiala"
+    },
+    "edit-field-dialog": {
+        "default-value": "Vaikimisi väärtus",
         "delete-option-button": "Kustuta",
         "ok-button": "Sobib",
         "control-interpolation-line": "joon",
