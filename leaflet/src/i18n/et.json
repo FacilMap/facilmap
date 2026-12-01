@@ -208,7 +208,8 @@
         "bbq": "Grillimine",
         "biergarten": "Õlleaed",
         "category-various": "Varia",
-        "bicyclecharging": "Elektrirataste laadimine"
+        "bicyclecharging": "Elektrirataste laadimine",
+        "xmasmarket": "Jõuluturg"
     },
     "search-result-geojson": {
         "invalid-geojson-error": "Vigane GeoJSON-i objekt."
