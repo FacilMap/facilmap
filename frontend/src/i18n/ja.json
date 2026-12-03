@@ -1,5 +1,116 @@
 {
     "about-dialog": {
-        "about-header": "FacilMapについて"
+        "about-header": "FacilMapについて",
+        "header": "{{appName}} へようこそ！",
+        "introduction": "FacilMapは、プライバシーに配慮したオープンソースの多機能オンラインマップです。OpenStreetMapをベースにしたさまざまなサービスを組み合わせ、場所の検索、旅行の計画、カスタムマップへのマーカー・線・ルートの追加を、リアルタイムの共同編集機能とともに簡単に行えます。",
+        "start-header": "はじめに",
+        "start-explore": "場所、ルート、みんなで共有する興味深いスポットを**探索**しよう。",
+        "start-create": "カスタムマップを**作成**。独自のマーカー、線、ルートを追加。",
+        "start-share": "非公開リンクを友達と**共有**するか、あるいは全員に公開します。",
+        "help-header": "ヘルプを利用",
+        "news-header": "ニュース",
+        "license-text": "{{facilmap}}は{{license}}に基づいて利用できます。",
+        "license-text-facilmap": "ファシマップ",
+        "license-text-license": "GNU Affero General Public License Version 3",
+        "issues-text": "何か不具合があった場合や改善点のご提案がある場合は、{{tracker}}にご報告ください。",
+        "issues-text-tracker": "イシュートラッカー",
+        "help-text": "質問がある場合は、{{documentation}} をご覧ください。{{discussions}} で質問をしたり、{{chat}} で質問をしてください。",
+        "help-text-documentation": "ドキュメント",
+        "help-text-discussions": "フォーラム",
+        "help-text-chat": "マトリックスチャット",
+        "privacy-information": "プライバシーポリシー",
+        "map-data": "地図データ",
+        "map-data-search": "検索",
+        "map-data-pois": "注目スポット",
+        "map-data-directions": "アクセス",
+        "map-data-geoip": "GeoIP",
+        "map-data-geoip-description": "この製品は、{{maxmind}}から利用可能なMaxMindによって作成されたGeoLite2データが含まれています。",
+        "attribution-osm-contributors": "OSMコントリビューター",
+        "programs-libraries": "プログラム/ライブラリ",
+        "icons": "アイコン",
+        "help-documentation": "ドキュメント",
+        "help-issues": "問題を報告",
+        "help-questions": "お問い合わせ",
+        "help-chat": "チャットに参加する",
+        "donate-introduction": "FacilMapは[Candid Dauth](https://github.com/cdauth)が開発した非商用オープンソースプロジェクトです。 [GitHub] (https://github.com/FacilMap/facilmap/issues) でコードを作成したり、ドキュメントを改善したり、アイデアを上げたりすることができます.",
+        "donate-more-options": "その他のオプション",
+        "news-show-more": "過去のニュースを表示",
+        "news-hide-more": "過去のニュースを隠す",
+        "news-atom-feed": "Atomフィード"
+    },
+    "common": {
+        "coordinates": "座標",
+        "donate": "寄付",
+        "first": "最初",
+        "previous": "前",
+        "next": "次",
+        "last": "最後"
+    },
+    "add": {
+        "hidden-markers-added-title_one": "Marker added",
+        "hidden-markers-added-title_other": "{{count}}マーカー追加した",
+        "hidden-markers-added-message_one": "The marker has been added successfully, but the active filter is preventing it from being shown.",
+        "hidden-markers-added-message_other": "{{count}} マーカーが正常に追加されましたが、アクティブフィルタは表示されません.",
+        "hidden-lines-added-title_one": "Line added",
+        "hidden-lines-added-title_other": "{{count}} 行追加",
+        "hidden-lines-added-message_one": "The line has been added successfully, but the active filter is preventing it from being shown.",
+        "hidden-lines-added-message_other": "{{count}} 行が正常に追加されましたが、アクティブなフィルターによって表示されていません。",
+        "hidden-objects-added-title": "{{count}}オブジェクトを追加しました",
+        "hidden-objects-added-message": "{{count}}オブジェクトは正常に追加されましたが、アクティブフィルタは表示されません。",
+        "hidden-objects-added-message-some": "{{count}}オブジェクトは正常に追加されましたが、アクティブなフィルターによって一部が表示されていません。"
+    },
+    "add-to-map-dropdown": {
+        "fallback-label": "地図に追加",
+        "add-error": "マップへの追加中にエラーが発生しました",
+        "add-marker-items": "マーカーを{{typeName}}として",
+        "add-line-items": "行/ポリゴンを{{typeName}} として"
+    },
+    "alert": {
+        "fallback-ok-label": "よし"
+    },
+    "blame-results": {
+        "section-label": "{{timestamp}}, {{username}}",
+        "section-label-with-comment": "{{timestamp}}, {{username}}: {{comment}}",
+        "show-details-tooltip": "詳細を見る",
+        "zoom-to-section-tooltip": "セクションにズーム",
+        "zoom-to-feature-label": "フィーチャにズーム"
+    },
+    "blame-section-info": {
+        "changeset": "変更セット",
+        "changeset-value": "{{id}} ({{message}})",
+        "changeset-analyze": "変更を分析する",
+        "timestamp": "タイムスタンプ",
+        "user": "ユーザー",
+        "created-modified": "作成/修正"
+    },
+    "blame-section-membership": {
+        "tooltip": "階層を表示",
+        "alt": "インフォメーション",
+        "heading": "階層",
+        "member-with-name-role": "{{feature}} ({{name}}), 役割: {{role}}",
+        "member-with-name": "{{feature}} ({{name}})",
+        "member-with-role": "{{feature}} (役割: {{role}})"
+    },
+    "changeset-results": {
+        "heading": "変更セット {{id}}",
+        "created": "作成日時",
+        "closed": "完成日時",
+        "user": "ユーザー",
+        "features": "特性",
+        "created-tooltip": "作成した",
+        "deleted-tooltip": "削除された",
+        "modified-tooltip": "更新した",
+        "zoom-to-feature-tooltip": "ズーム機能",
+        "show-details-tooltip": "詳細を見る",
+        "show-details-no-tag-changes-tooltip": "詳細を表示(タグ変更なし)",
+        "show-details-no-tag-member-changes-tooltip": "詳細は表示(タグ・メンバー変更なし)",
+        "zoom-to-changeset-label": "変化へのズーム"
+    },
+    "changeset-feature-info": {
+        "zoom-to-feature-label": "ズーム機能",
+        "members": "メンバー"
+    },
+    "osm-feature-link": {
+        "changeset": "変更セット {{id}}"
     }
 }
