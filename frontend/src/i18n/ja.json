@@ -111,6 +111,75 @@
         "members": "メンバー"
     },
     "osm-feature-link": {
-        "changeset": "変更セット {{id}}"
+        "changeset": "変更セット {{id}}",
+        "node-tooltip": "OpenStreetMapでノードを開く",
+        "way-tooltip": "OpenStreetMapで経路を開く",
+        "relation-tooltip": "OpenStreetMapで関連を開く",
+        "changeset-tooltip": "OpenStreetMapで変更を開く",
+        "user-tooltip": "OpenStreetMapでユーザーを開く"
+    },
+    "osm-feature-info": {
+        "zoom-to-node": "ノードへズーム",
+        "zoom-to-way": "経路へズーム",
+        "zoom-to-relation": "関係へズーム",
+        "show-details-tooltip": "機能の詳細を表示",
+        "total-length": "全長",
+        "sections": "セクション",
+        "nodes": "ノード",
+        "members": "関連メンバー",
+        "section-label": "セクション({{distance}})",
+        "zoom-to-section-tooltip": "セクションにズーム",
+        "role": "役割"
+    },
+    "click-marker-tab": {
+        "look-up-error": "ポイントを探すエラー"
+    },
+    "client-provider": {
+        "loading-map-header": "読み込み中",
+        "loading-map": "地図を読み込み中…",
+        "connecting-header": "接続中",
+        "connecting": "サーバに接続中…",
+        "map-deleted-header": "地図が削除された",
+        "map-deleted": "この地図は削除された。",
+        "close-map": "地図を閉じる",
+        "connection-error": "サーバに接続するエラー",
+        "open-map-error": "地図の取得エラー",
+        "disconnected-header": "接続解除され",
+        "disconnected": "サーバへの接続が失われました。 再接続しようとする…"
+    },
+    "colour-picker": {
+        "format-error": "6 桁の16進法形式のみ、例：0000ff。"
+    },
+    "coordinates": {
+        "copied-title": "座標をコピーされた",
+        "copied-message": "座標はクリップボードにコピーされました。",
+        "copy-to-clipboard": "クリップボードへコピー",
+        "elevation": "標高"
+    },
+    "copy-to-clipboard-input": {
+        "copied-fallback-title": "リンクをコピーした",
+        "copied-fallback-message": "リンクはクリップボードにコピーされた。",
+        "copy-fallback-tooltip": "クリップボードへコピー",
+        "copy-alt": "コピー",
+        "qr-code-alt": "QRコード",
+        "qr-code-fallback-tooltip": "QRコードを表示する"
+    },
+    "custom-import-dialog": {
+        "existing-type": "既存のタイプ \"{{name}}\"",
+        "import-type": "インポートタイプ \"{{name}}\"",
+        "no-import": "インポートしない",
+        "import-error": "地図にインポートするエラー",
+        "dialog-title": "カスタムインポート",
+        "ok-label": "インポート",
+        "type": "タイプ",
+        "map-to": "マップする…",
+        "markers_one": "Marker of type {{typeName}} ({{count}})",
+        "markers_other": "{{typeName}}型のマーカー ({{count}})",
+        "lines_one": "Line of type {{typeName}} ({{count}})",
+        "lines_other": "{{typeName}}型の線 ({{count}})",
+        "untyped-markers_one": "Untyped marker ({{count}})",
+        "untyped-markers_other": "型なしマーカー({{count}})",
+        "untyped-lines_one": "Untyped line/polygon ({{count}})",
+        "untyped-lines_other": "型なし線/ポリゴン({{count}})"
     }
 }
