@@ -217,6 +217,14 @@
         "typeId-description": "{{items}}",
         "typeId-description-item": "{{typeId}} ({{typeName}})",
         "typeId-description-separator": " / ",
-        "data-description-1": "フィールド値."
+        "data-description-1": "フィールド値。",
+        "data-description-2": "チェックボックスフィールドの場合、値は{{uncheckedValue}}(チェック解除)または{{checkedValue}}(チェック)です.",
+        "lon-lat-description": "マーカー座標",
+        "colour-description": "マーカー/ラインカラー",
+        "size-description": "マーカーのサイズ",
+        "icon-description": "マーカーアイコン",
+        "shape-description": "マーカー形状",
+        "ele-description": "マーカー標高",
+        "mode-description": "ラインルーティングモード({{straight}} / {{car}} / {{bicycle}} / {{pedestrian}} / {{track}})"
     }
 }
