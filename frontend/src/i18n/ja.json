@@ -227,6 +227,13 @@
         "ele-description": "マーカー標高",
         "mode-description": "ラインルーティングモード({{straight}} / {{car}} / {{bicycle}} / {{pedestrian}} / {{track}})",
         "width-description": "線幅",
-        "stroke-description": "ラインストローク({{solid}}) / {{dashed}} / {{dotted}}"
+        "stroke-description": "ラインストローク({{solid}}) / {{dashed}} / {{dotted}}",
+        "distance-description": "ライン距離(km)",
+        "time-description": "ラインルーティングの時間(秒)",
+        "ascent-descent-description": "ラインの合計上昇／下降",
+        "routePoints-description": "ラインポイント座標",
+        "number": "数字",
+        "number-description": "数値",
+        "text-description": "テキスト値"
     }
 }
