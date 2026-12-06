@@ -225,6 +225,8 @@
         "icon-description": "マーカーアイコン",
         "shape-description": "マーカー形状",
         "ele-description": "マーカー標高",
-        "mode-description": "ラインルーティングモード({{straight}} / {{car}} / {{bicycle}} / {{pedestrian}} / {{track}})"
+        "mode-description": "ラインルーティングモード({{straight}} / {{car}} / {{bicycle}} / {{pedestrian}} / {{track}})",
+        "width-description": "線幅",
+        "stroke-description": "ラインストローク({{solid}}) / {{dashed}} / {{dotted}}"
     }
 }
