@@ -234,6 +234,20 @@
         "routePoints-description": "ラインポイント座標",
         "number": "数字",
         "number-description": "数値",
-        "text-description": "テキスト値"
+        "text-description": "テキスト値",
+        "plus-description-1": "加算(すべての値が数値の場合)または文字列の連結。",
+        "plus-description-2": "{{code}} を使用して文字列を数値に変換します。",
+        "mathematical-description": "数学的演算 ({{modulo}}: 剰余、{{power}}: べき乗)",
+        "logical-description": "論理演算子",
+        "ternary-description": "if/then/else 演算子",
+        "comparison-description": "比較 ({{notEqual}}: 等しくない)(大・小文字区別)",
+        "list-description": "リスト演算子 (大・小文字区別)",
+        "regexp-description": "正規表現マッチ (大・小文字区別)",
+        "lower-description": "ケースを下げる",
+        "round-description": "四捨五入 ({{ceil}}: 上げ, {{floor}}: 捨て)",
+        "functions-description": "数学関数",
+        "min-max-description": "最小値/最高値",
+        "null-description": "値が null または undefined であるかどうか。",
+        "log-description": "デバッグの目的でブラウザコンソールにパラメーターをログに記録する。"
     }
 }
