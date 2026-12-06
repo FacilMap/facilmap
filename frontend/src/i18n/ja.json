@@ -207,6 +207,16 @@
     },
     "filter-syntax": {
         "header": "構文",
-        "expression": "表現"
+        "expression": "表現",
+        "operation": "操作",
+        "comparison": "比較",
+        "description": "説明",
+        "example": "例",
+        "name-description": "マーカー/ライン名",
+        "type-description": "{{marker}} / {{line}}",
+        "typeId-description": "{{items}}",
+        "typeId-description-item": "{{typeId}} ({{typeName}})",
+        "typeId-description-separator": " / ",
+        "data-description-1": "フィールド値."
     }
 }
