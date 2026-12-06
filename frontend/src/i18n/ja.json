@@ -181,5 +181,32 @@
         "untyped-markers_other": "型なしマーカー({{count}})",
         "untyped-lines_one": "Untyped line/polygon ({{count}})",
         "untyped-lines_other": "型なし線/ポリゴン({{count}})"
+    },
+    "draw": {
+        "add-marker-error": "マーカーを追加するエラー",
+        "add-marker-title": "{{typeName}} を追加",
+        "add-marker-message": "マーカーを追加するには、マップをクリックしてください.",
+        "add-marker-current": "現在の場所に追加",
+        "add-marker-cancel": "キャンセル",
+        "move-marker-error": "マーカーを移動するエラー",
+        "move-marker-title": "マーカーをドラッグ",
+        "move-marker-message": "マーカーをドラッグして配置します。",
+        "move-marker-save": "保存する",
+        "move-marker-current": "現在の場所に移動する",
+        "move-marker-cancel": "キャンセル",
+        "add-line-title": "{{typeName}} を追加",
+        "add-line-message": "地図上を複数回クリックして線を描きます。その後、「完了」をクリックして保存します。",
+        "add-line-finish": "完了",
+        "add-line-cancel": "キャンセル",
+        "add-line-error": "線を追加するエラー"
+    },
+    "edit-filter-dialog": {
+        "title": "フィルター",
+        "apply": "適用",
+        "introduction": "ここでは、属性に基づいて特定のマーカーや線を表示/非表示にする高度な式を設定できます。フィルタ式はマップの表示にのみ適用されますが、保存されたビューや共有リンクの一部として保持することができます。"
+    },
+    "filter-syntax": {
+        "header": "構文",
+        "expression": "表現"
     }
 }
