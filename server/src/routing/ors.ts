@@ -7,7 +7,7 @@ import { getI18n } from "../i18n.js";
 if (!config.orsToken)
 	console.error("Warning: No ORS token configured, calculating routes with advanced settings will not be supported. Please set ORS_TOKEN in the environment or in config.env.");
 
-const ROUTING_URL = `https://api.openrouteservice.org/v2/directions`;
+const ROUTING_URL = `https://api.heigit.org/v2/directions`;
 
 const ROUTING_MODES: Record<string, string> = {
 	"car-": "driving-car",
