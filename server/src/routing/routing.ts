@@ -64,31 +64,31 @@ export async function calculateRouteForLine(line: Pick<Line<CRU.CREATE_VALIDATED
 		};
 	} else if(line.routePoints && line.routePoints.length >= 2 && line.mode != "track" && decodeRouteMode(line.mode).mode) {
 		const routeData = await calculateRoute(line.routePoints, line.mode);
-		result.distance = routeData.distance;
-		result.time = routeData.time;
-		result.ascent = routeData.ascent;
-		result.descent = routeData.descent;
-		result.extraInfo = routeData.extraInfo;
-		result.extraInfoStats = routeData.extraInfoStats;
-		for(let i=0; i<routeData.trackPoints.length; i++)
-			routeData.trackPoints[i].idx = i;
-
-		result.trackPoints = routeData.trackPoints;
+		result = {
+			distance: routeData.distance,
+			time: routeData.time,
+			ascent: routeData.ascent,
+			descent: routeData.descent,
+			extraInfo: routeData.extraInfo,
+			extraInfoStats: routeData.extraInfoStats,
+			trackPoints: routeData.trackPoints
+		};
 	} else {
-		result.distance = round(calculateDistance(line.routePoints), 2);
-		result.time = undefined;
-		result.extraInfo = undefined;
-		result.extraInfoStats = undefined;
-
-		result.trackPoints = [ ];
-		for(let i=0; i<line.routePoints.length; i++) {
-			result.trackPoints.push({ ...line.routePoints[i], ele: null, zoom: 1, idx: i });
-		}
+		result = {
+			distance: round(calculateDistance(line.routePoints), 2),
+			time: null,
+			ascent: null,
+			descent: null,
+			extraInfo: null,
+			extraInfoStats: null,
+			trackPoints: line.routePoints.map((p, idx) => ({ ...p, ele: null, zoom: 1, idx }))
+		};
 	}
 
-	Object.assign(result, calculateBbox(result.trackPoints!));
-
-	return result as RouteInfo;
+	return {
+		...result,
+		...calculateBbox(result.trackPoints!)
+	};
 }
 
 function _getRoutePointsFromTrack(trackPoints: Point[], maxDistance: number) {

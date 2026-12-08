@@ -1,14 +1,13 @@
 import { getLastNewsModification, getNews, markdownBlock, markdownInline, quoteHtml } from "facilmap-utils"
 import config from "./config"
-import { asyncIteratorToStream } from "./utils/streams"
-import { ReadableStream } from "stream/web";
 import { paths } from "facilmap-frontend/build.js";
 import { getI18n } from "./i18n";
+import { iterableToStream } from "./utils/streams";
 
 const tagPrefix = "tag:facilmap.org,2026-10-09:";
 
 export function getNewsAtom(baseUrl: string): ReadableStream<string> {
-	return asyncIteratorToStream((async function* () {
+	return iterableToStream((async function* () {
 		const news = getNews();
 		const urlPrefix = `${baseUrl.replace(/\/$/, "")}${paths.base}`;
 		const lang = getI18n().currentLanguage;
