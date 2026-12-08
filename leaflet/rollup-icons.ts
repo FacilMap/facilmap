@@ -9,10 +9,10 @@ import { fileURLToPath } from "url";
 const require = createRequire(import.meta.url);
 
 const coreIcons = [
-	"arrow-left", "arrow-right", "car", "check", "chart-line", "chevron-right", "circle-info", "cog", "copy",
-	"info-sign", "menu-hamburger", "minus", "new-window", "person-biking", "person-walking",
-	"plus", "question-sign", "qrcode", "remove", "resize-horizontal", "resize-vertical",
-	"screenshot", "search", "shuffle", "slash", "square", "square-plus", "square-minus", "trash",
+	"arrow-left", "arrow-right", "car", "check", "chart-line", "checkbox-checked", "checkbox-unchecked", "chevron-right",
+	"circle-info", "cog", "copy", "info-sign", "menu-hamburger", "minus", "new-window", "person-biking", "person-walking",
+	"plus", "question-sign", "qrcode", "radio-checked", "radio-unchecked", "remove", "resize-horizontal",
+	"resize-vertical", "screenshot", "search", "shuffle", "slash", "square", "square-plus", "square-minus", "trash",
 	"triangle-bottom", "triangle-top", "unchecked", "zoom-in"
 ];
 
@@ -35,6 +35,12 @@ async function getIconFilenames(): Promise<Record<string, Record<string, string>
 	]) {
 		icons["fontawesome"][name] = require.resolve(`@fortawesome/fontawesome-free/svgs/solid/${name}.svg`);
 	}
+
+	// Icons from "regular" style, not "solid"
+	icons["fontawesome"]["radio-unchecked"] = require.resolve(`@fortawesome/fontawesome-free/svgs/regular/circle.svg`);
+	icons["fontawesome"]["radio-checked"] = require.resolve(`@fortawesome/fontawesome-free/svgs/regular/circle-dot.svg`);
+	icons["fontawesome"]["checkbox-unchecked"] = require.resolve(`@fortawesome/fontawesome-free/svgs/regular/square.svg`);
+	icons["fontawesome"]["checkbox-checked"] = require.resolve(`@fortawesome/fontawesome-free/svgs/regular/square-check.svg`);
 
 	return icons;
 }

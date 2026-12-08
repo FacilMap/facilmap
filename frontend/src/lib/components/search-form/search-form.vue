@@ -329,7 +329,7 @@
 							class="dropdown-item"
 							@click.capture.stop.prevent="storage.autoZoom = !storage.autoZoom"
 						>
-							<Icon :icon="storage.autoZoom ? 'check' : 'unchecked'"></Icon> {{i18n.t("search-form.auto-zoom")}}
+							<Icon :icon="storage.autoZoom ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{i18n.t("search-form.auto-zoom")}}
 						</a>
 					</li>
 
@@ -339,7 +339,7 @@
 							class="dropdown-item"
 							@click.capture.stop.prevent="storage.zoomToAll = !storage.zoomToAll"
 						>
-							<Icon :icon="storage.zoomToAll ? 'check' : 'unchecked'"></Icon> {{i18n.t("search-form.zoom-to-all")}}
+							<Icon :icon="storage.zoomToAll ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{i18n.t("search-form.zoom-to-all")}}
 						</a>
 					</li>
 
@@ -350,7 +350,7 @@
 							v-tooltip.right="i18n.t('search-form.route-queries-tooltip')"
 							@click.capture.stop.prevent="storage.routeQueries = !storage.routeQueries"
 						>
-							<Icon :icon="storage.routeQueries ? 'check' : 'unchecked'"></Icon> {{i18n.t("search-form.route-queries")}}
+							<Icon :icon="storage.routeQueries ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{i18n.t("search-form.route-queries")}}
 						</a>
 					</li>
 
@@ -363,7 +363,7 @@
 								class="dropdown-item"
 								@click.capture.stop.prevent="mapOnly = !mapOnly"
 							>
-								<Icon :icon="mapOnly ? 'check' : 'unchecked'"></Icon> {{i18n.t("search-form.map-only", { mapName: normalizeMapName(client.mapData.name) })}}
+								<Icon :icon="mapOnly ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{i18n.t("search-form.map-only", { mapName: normalizeMapName(client.mapData.name) })}}
 							</a>
 						</li>
 					</template>

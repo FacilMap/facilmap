@@ -207,7 +207,7 @@
 								href="javascript:"
 								@click.capture.stop.prevent="decodedMode.details = !decodedMode.details"
 							>
-								<Icon :icon="decodedMode.details ? 'check' : 'unchecked'"></Icon> {{i18n.t("route-mode.load-details")}}
+								<Icon :icon="decodedMode.details ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{i18n.t("route-mode.load-details")}}
 							</a>
 						</li>
 
@@ -220,7 +220,7 @@
 									href="javascript:"
 									@click.capture.stop.prevent="setMode(t[0], t[1])"
 								>
-									<Icon :icon="isTypeActive(t[0], t[1]) ? 'check' : 'unchecked'"></Icon> {{constants.typeText[t[0]][t[1]]}}
+									<Icon :icon="isTypeActive(t[0], t[1]) ? 'radio-checked' : 'radio-unchecked'"></Icon> {{constants.typeText[t[0]][t[1]]}}
 								</a>
 							</li>
 						</template>
@@ -235,7 +235,7 @@
 										href="javascript:"
 										@click.capture.stop.prevent="decodedMode.preference = p"
 									>
-										<Icon :icon="decodedMode.preference == p ? 'check' : 'unchecked'"></Icon> {{pText}}
+										<Icon :icon="decodedMode.preference == p ? 'radio-checked' : 'radio-unchecked'"></Icon> {{pText}}
 									</a>
 								</li>
 							</template>
@@ -251,7 +251,7 @@
 										href="javascript:"
 										@click.capture.stop.prevent="toggleAvoid(avoid)"
 									>
-										<Icon :icon="decodedMode.avoid.includes(avoid) ? 'check' : 'unchecked'"></Icon> {{constants.avoidText[avoid]}}
+										<Icon :icon="decodedMode.avoid.includes(avoid) ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{constants.avoidText[avoid]}}
 									</a>
 								</li>
 							</template>
