@@ -10,6 +10,7 @@
 	import MapSettingsGeneral from "./map-settings-general.vue";
 	import MapSettingsDelete from "./map-settings-delete.vue";
 	import MapSettingsFormulas from "./map-settings-formulas.vue";
+import MapSettingsRouting from "./map-settings-routing.vue";
 
 	const context = injectContextRequired();
 	const client = requireClientContext(context);
@@ -29,7 +30,7 @@
 	}>();
 
 	const isDeleting = ref(false);
-	const activeTab = ref(0);
+	const activeTab = ref<"general" | "formulas" | "routing" | "delete">("general");
 
 	function random(id: "admin" | "write" | "read") {
 		return generateRandomMapId(id === "admin" ? 16 : id === "write" ? 14 : 12);
@@ -94,37 +95,49 @@
 		<template v-if="mapData">
 			<ul class="nav nav-tabs mb-2">
 				<li class="nav-item">
-					<a class="nav-link" :class="{ active: activeTab === 0 }" aria-current="page" href="javascript:" @click="activeTab = 0">
+					<a class="nav-link" :class="{ active: activeTab === 'general' }" aria-current="page" href="javascript:" @click="activeTab = 'general'">
 						{{i18n.t("map-settings-dialog.tab-general")}}
 					</a>
 				</li>
 
 				<li class="nav-item">
-					<a class="nav-link" :class="{ active: activeTab === 1 }" aria-current="page" href="javascript:" @click="activeTab = 1">
+					<a class="nav-link" :class="{ active: activeTab === 'formulas' }" aria-current="page" href="javascript:" @click="activeTab = 'formulas'">
 						{{i18n.t("map-settings-dialog.tab-formulas")}}
 					</a>
 				</li>
 
+				<li class="nav-item">
+					<a class="nav-link" :class="{ active: activeTab === 'routing' }" aria-current="page" href="javascript:" @click="activeTab = 'routing'">
+						{{i18n.t("map-settings-dialog.tab-routing")}}
+					</a>
+				</li>
+
 				<li v-if="!props.isCreate" class="nav-item">
-					<a class="nav-link" :class="{ active: activeTab === 2 }" aria-current="page" href="javascript:" @click="activeTab = 2">
+					<a class="nav-link" :class="{ active: activeTab === 'delete' }" aria-current="page" href="javascript:" @click="activeTab = 'delete'">
 						{{i18n.t("map-settings-dialog.tab-delete-map")}}
 					</a>
 				</li>
 			</ul>
 
-			<div v-show="activeTab === 0" @invalid.capture="activeTab = 0">
+			<div v-show="activeTab === 'general'" @invalid.capture="activeTab = 'general'">
 				<MapSettingsGeneral
 					:mapData="mapData"
 				></MapSettingsGeneral>
 			</div>
 
-			<div v-show="activeTab === 1" @invalid.capture="activeTab = 1">
+			<div v-show="activeTab === 'formulas'" @invalid.capture="activeTab = 'formulas'">
 				<MapSettingsFormulas
 					:mapData="mapData"
 				></MapSettingsFormulas>
 			</div>
 
-			<div v-show="activeTab === 2" @invalid.capture="activeTab = 2">
+			<div v-show="activeTab === 'routing'" @invalid.capture="activeTab = 'routing'">
+				<MapSettingsRouting
+					:mapData="mapData"
+				></MapSettingsRouting>
+			</div>
+
+			<div v-show="activeTab === 'delete'" @invalid.capture="activeTab = 'delete'">
 				<MapSettingsDelete
 					:mapData="mapData"
 					:isSubmitting="modalRef?.formData?.isSubmitting"

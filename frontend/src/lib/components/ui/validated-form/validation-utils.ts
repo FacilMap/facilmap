@@ -139,9 +139,6 @@ export function useValidation<T>(data: {
 
 	useDomEventListener(toRef(() => data.validatedForm?.formRef), "submit", touch);
 
-	watchEffect(() => {
-		console.log(isValidating.value, data.immediate, isTouched.value, data.reportValid, lastSyncResult.value);
-	});
 	const showStatus = computed(() => !isValidating.value && (data.immediate || isTouched.value) && (data.reportValid || !!lastSyncResult.value));
 
 	return reactive({

@@ -1,5 +1,5 @@
 import { viewValidator } from "./view.js";
-import { formulaValidator, idValidator, mapIdValidator } from "./base.js";
+import { formulaValidator, getNoDuplicateNames, idValidator, mapIdValidator } from "./base.js";
 import * as z from "zod";
 import { CRU, type CRUType, cruValidator, optionalUpdate, optionalCreate, onlyRead, onlyCreate } from "./cru.js";
 
@@ -38,22 +38,7 @@ export const customFunctionValidator = z.object({
 });
 export type CustomFunction = z.infer<typeof customFunctionValidator>;
 
-const noDuplicateCustomFunctionNames = (customFunctions: CustomFunction[], ctx: z.RefinementCtx) => {
-	const names: Record<string, number> = {};
-	for (const customFunction of customFunctions) {
-		names[customFunction.name] = (names[customFunction.name] ?? 0) + 1;
-	}
-
-	for (let i = 0; i < customFunctions.length; i++) {
-		if (names[customFunctions[i].name] > 1) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: "Custom function names must be unique.",
-				path: [i, "name"]
-			});
-		}
-	}
-};
+const noDuplicateCustomFunctionNames = getNoDuplicateNames("name", "Custom function names must be unique.");
 
 export const routeFormulaValidator = z.object({
 	name: z.string(),
@@ -61,22 +46,18 @@ export const routeFormulaValidator = z.object({
 });
 export type RouteFormula = z.infer<typeof routeFormulaValidator>;
 
-const noDuplicateRouteFormulaNames = (routeFormulas: RouteFormula[], ctx: z.RefinementCtx) => {
-	const names: Record<string, number> = {};
-	for (const customFunction of routeFormulas) {
-		names[customFunction.name] = (names[customFunction.name] ?? 0) + 1;
-	}
+const noDuplicateRouteFormulaNames = getNoDuplicateNames("name", "Route formula names must be unique.");
 
-	for (let i = 0; i < routeFormulas.length; i++) {
-		if (names[routeFormulas[i].name] > 1) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: "Route formula names must be unique.",
-				path: [i, "name"]
-			});
-		}
-	}
-};
+export const brouterProfileCodeValidator = z.string();
+export type BRouterProfileCode = z.infer<typeof brouterProfileCodeValidator>;
+
+export const brouterProfileValidator = z.object({
+	name: z.string(),
+	code: brouterProfileCodeValidator
+});
+export type BRouterProfile = z.infer<typeof brouterProfileValidator>;
+
+const noDuplicateBRouterProfileNames = getNoDuplicateNames("name", "BRouter profile names must be unique.");
 
 export const mapDataValidator = cruValidator({
 	id: optionalUpdate(mapIdValidator),
@@ -100,6 +81,7 @@ export const mapDataValidator = cruValidator({
 	defaultViewId: optionalCreate(idValidator.or(z.null()), null),
 	customFunctions: optionalCreate(z.array(customFunctionValidator).superRefine(noDuplicateCustomFunctionNames), () => []),
 	routeFormulas: optionalCreate(z.array(routeFormulaValidator).superRefine(noDuplicateRouteFormulaNames), () => []),
+	brouterProfiles: optionalCreate(z.array(brouterProfileValidator).superRefine(noDuplicateBRouterProfileNames), () => []),
 
 	createDefaultTypes: onlyCreate(z.boolean().default(true)),
 

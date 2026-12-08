@@ -1,9 +1,13 @@
-import type { DistributiveOmit, RouteMode } from "facilmap-types";
+import type { BRouterProfile, DistributiveOmit, RouteMode } from "facilmap-types";
 import { getI18n } from "./i18n.js";
 import { quoteRegExp } from "./utils.js";
 
+const brouterRouteModePrefix = "brouter:";
+
+type BRouterRouteMode = `${typeof brouterRouteModePrefix}${BRouterProfile["name"]}`;
+
 export interface DecodedRouteMode {
-	mode: "" | "car" | "bicycle" | "pedestrian" | "track";
+	mode: "" | "car" | "bicycle" | "pedestrian" | "track" | BRouterRouteMode;
 	type: "" | "hgv" | "road" | "mountain" | "electric" | "hiking" | "wheelchair";
 	preference: "fastest" | "shortest";
 	details: boolean;
@@ -42,6 +46,22 @@ export function calculateDistance(posList: { readonly [idx: number]: { readonly 
 	return ret;
 }
 
+export function isBRouterRouteMode(mode: DecodedRouteMode["mode"]): mode is BRouterRouteMode {
+	return mode.startsWith(brouterRouteModePrefix);
+}
+
+export function getBRouterCustomProfileName<M extends DecodedRouteMode["mode"]>(mode: M): M extends BRouterRouteMode ? string : (string | undefined) {
+	if (mode.startsWith(brouterRouteModePrefix)) {
+		return mode.slice(brouterRouteModePrefix.length);
+	} else {
+		return undefined as any;
+	}
+}
+
+export function getBRouterRouteMode(profileName: BRouterProfile["name"]): DecodedRouteMode["mode"] {
+	return `${brouterRouteModePrefix}${profileName}`;
+}
+
 export function encodeRouteMode(decodedMode: DecodedRouteMode): string {
 	const encodedMode = [];
 
@@ -72,7 +92,9 @@ export function decodeRouteMode(encodedMode: RouteMode | undefined): DecodedRout
 
 	if(encodedMode) {
 		for(const part of encodedMode.split(/\s+/)) {
-			if(["car", "bicycle", "pedestrian", "track"].includes(part))
+			if (part.startsWith(brouterRouteModePrefix))
+				decodedMode.mode = part as any;
+			else if(["car", "bicycle", "pedestrian", "track"].includes(part))
 				decodedMode.mode = part as any;
 			else if(["hgv", "road", "mountain", "electric", "hiking", "wheelchair"].includes(part))
 				decodedMode.type = part as any;
@@ -92,6 +114,10 @@ export function decodeRouteMode(encodedMode: RouteMode | undefined): DecodedRout
 
 export function formatRouteMode(encodedMode: RouteMode): string {
 	const decodedMode = decodeRouteMode(encodedMode);
+
+	if (isBRouterRouteMode(decodedMode.mode)) {
+		return getI18n().t("routing.format-by-brouter", { name: getBRouterCustomProfileName(decodedMode.mode) });
+	}
 
 	switch(decodedMode.mode) {
 		case "car":

@@ -23,6 +23,7 @@ test("Create map (using default values)", async () => {
 			defaultView: null,
 			customFunctions: [],
 			routeFormulas: [],
+			brouterProfiles: [],
 			writable: Writable.ADMIN
 		};
 
@@ -59,6 +60,10 @@ test("Create map (using custom values)", async () => {
 		routeFormulas: [
 			{ name: "f1", formula: { type: "filtrex", code: "oooo" } },
 			{ name: "f2", formula: { type: "filtrex", code: "aaaa" } },
+		],
+		brouterProfiles: [
+			{ name: "Profile 1", code: "Test\ntest" },
+			{ name: "Profile 2", code: "Test 2\ntest 2" }
 		],
 		defaultViewId: null
 	}, async (createMapData, mapData) => {
@@ -154,6 +159,10 @@ test("Edit map", async () => {
 			routeFormulas: [
 				{ name: "f1", formula: { type: "filtrex", code: "oooo" } },
 				{ name: "f2", formula: { type: "filtrex", code: "aaaa" } },
+			],
+			brouterProfiles: [
+				{ name: "Profile 1", code: "Test\ntest" },
+				{ name: "Profile 2", code: "Test 2\ntest 2" }
 			]
 		} satisfies MapData<CRU.UPDATE>;
 

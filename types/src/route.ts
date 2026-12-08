@@ -4,9 +4,13 @@ import * as z from "zod";
 
 export interface RouteInfo extends Bbox {
 	trackPoints: TrackPoint[];
+	/** Route length in km */
 	distance: number;
+	/** Travel time in seconds */
 	time?: number;
+	/** Total ascent in metres */
 	ascent?: number;
+	/** Total descent in metres */
 	descent?: number;
 	extraInfo?: ExtraInfo;
 	extraInfoStats?: ExtraInfoStats;

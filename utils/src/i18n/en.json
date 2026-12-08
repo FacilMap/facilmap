@@ -24,6 +24,7 @@
         "fallback-page-description": "A fully-featured OpenStreetMap-based map where markers and lines can be added with live collaboration."
     },
     "routing": {
+        "format-by-brouter": "using {{name}}",
         "format-by-hgv": "by HGV",
         "format-by-car": "by car",
         "format-by-road-bike": "by road bike",

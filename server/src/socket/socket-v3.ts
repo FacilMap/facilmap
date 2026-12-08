@@ -401,7 +401,10 @@ export class SocketConnectionV3 implements SocketConnection<SocketVersion.V3> {
 			getRoute: async (data) => {
 				this.validatePermissions(Writable.READ);
 
-				return await calculateRoute(data.destinations, data.mode);
+				return await calculateRoute(data.destinations, data.mode, async () => {
+					const mapData = isMapId(this.mapId) ? await this.database.maps.getMapData(this.mapId) : undefined;
+					return mapData?.brouterProfiles ?? [];
+				});
 			},
 
 			setRoute: async (data) => {
@@ -411,9 +414,9 @@ export class SocketConnectionV3 implements SocketConnection<SocketVersion.V3> {
 
 				let routeInfo;
 				if(existingRoute)
-					routeInfo = await this.database.routes.updateRoute(existingRoute.id, data.routePoints, data.mode);
+					routeInfo = await this.database.routes.updateRoute(existingRoute.id, data.routePoints, data.mode, isMapId(this.mapId) ? this.mapId : undefined);
 				else
-					routeInfo = await this.database.routes.createRoute(data.routePoints, data.mode);
+					routeInfo = await this.database.routes.createRoute(data.routePoints, data.mode, isMapId(this.mapId) ? this.mapId : undefined);
 
 				if(!routeInfo) {
 					// A newer submitted route has returned in the meantime

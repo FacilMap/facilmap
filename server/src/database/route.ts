@@ -89,16 +89,19 @@ export default class DatabaseRoutes {
 		return generateRandomId(20);
 	}
 
-	async createRoute(routePoints: Point[], mode: RouteMode): Promise<RouteWithId | undefined> {
+	async createRoute(routePoints: Point[], mode: RouteMode, mapId: MapId | undefined): Promise<RouteWithId | undefined> {
 		const routeId = await this.generateRouteId();
-		return await this.updateRoute(routeId, routePoints, mode, true);
+		return await this.updateRoute(routeId, routePoints, mode, mapId, true);
 	}
 
-	async updateRoute(routeId: string, routePoints: Point[], mode: RouteMode, _noClear = false): Promise<RouteWithId | undefined> {
+	async updateRoute(routeId: string, routePoints: Point[], mode: RouteMode, mapId: MapId | undefined, _noClear = false): Promise<RouteWithId | undefined> {
 		const thisTime = Date.now();
 		updateTimes[routeId] = thisTime;
 
-		const routeInfoP = calculateRouteForLine({ mode, routePoints });
+		const routeInfoP = calculateRouteForLine({ mode, routePoints }, async () => {
+			const mapData = mapId != null ? await this._db.maps.getMapData(mapId) : undefined;
+			return mapData?.brouterProfiles ?? []
+		});
 		routeInfoP.catch(() => null); // Avoid unhandled promise error (https://stackoverflow.com/a/59062117/242365)
 
 		if(!_noClear)

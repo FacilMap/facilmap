@@ -1,8 +1,8 @@
 <script setup lang="ts">
 	import type { RouteMode as RouteModeType } from "facilmap-types";
-	import { type DecodedRouteMode, decodeRouteMode, encodeRouteMode } from "facilmap-utils";
+	import { type DecodedRouteMode, decodeRouteMode, encodeRouteMode, getBRouterRouteMode, isBRouterRouteMode } from "facilmap-utils";
 	import Icon from "./icon.vue";
-	import { computed, ref, watch } from "vue";
+	import { computed, ref, toRef, watch } from "vue";
 	import { getUniqueId } from "../../utils/utils";
 	import vTooltip, { type TooltipPlacement } from "../../utils/tooltip";
 	import DropdownMenu from "../ui/dropdown-menu.vue";
@@ -13,6 +13,7 @@
 	type Type = DecodedRouteMode['type'];
 
 	const context = injectContextRequired();
+	const client = toRef(() => context.components.client);
 	const i18n = useI18n();
 
 	const props = withDefaults(defineProps<{
@@ -139,6 +140,9 @@
 
 	const types = computed(() => (Object.keys(constants.value.types) as Mode[]).map((mode) => constants.value.types[mode].map((type) => ([mode, type] as [Mode, Type]))).flat());
 
+	const isBRouter = computed(() => isBRouterRouteMode(decodedMode.value.mode));
+	const brouterProfiles = toRef(() => client.value?.mapData?.brouterProfiles);
+
 	function isTypeActive(mode: DecodedRouteMode['mode'], type: DecodedRouteMode['type']): boolean {
 		return (!mode && !decodedMode.value.mode || mode == decodedMode.value.mode) && (!type && !decodedMode.value.type || type == decodedMode.value.type);
 	}
@@ -213,7 +217,7 @@
 
 						<li><hr class="dropdown-divider"></li>
 
-						<template v-for="t in types" :key="t.id">
+						<template v-for="t in types" :key="t.join('\n')">
 							<li class="column">
 								<a
 									class="dropdown-item"
@@ -225,35 +229,51 @@
 							</li>
 						</template>
 
-						<li><hr class="dropdown-divider"></li>
-
-						<template v-for="(pText, p) in constants.preferenceText" :key="p">
-							<template v-if="decodedMode.mode">
+						<template v-if="brouterProfiles">
+							<template v-for="profile in brouterProfiles" :key="profile.name">
 								<li class="column">
 									<a
 										class="dropdown-item"
 										href="javascript:"
-										@click.capture.stop.prevent="decodedMode.preference = p"
+										@click.capture.stop.prevent="setMode(getBRouterRouteMode(profile.name), '')"
 									>
-										<Icon :icon="decodedMode.preference == p ? 'radio-checked' : 'radio-unchecked'"></Icon> {{pText}}
+										<Icon :icon="isTypeActive(getBRouterRouteMode(profile.name), '') ? 'radio-checked' : 'radio-unchecked'"></Icon> {{profile.name}}
 									</a>
 								</li>
 							</template>
 						</template>
 
-						<li><hr class="dropdown-divider"></li>
+						<template v-if="!isBRouter">
+							<li><hr class="dropdown-divider"></li>
 
-						<template v-for="avoid in constants.avoid" :key="avoid">
-							<template v-if="constants.avoidAllowed[avoid](decodedMode.mode, decodedMode.type)">
-								<li class="column">
-									<a
-										class="dropdown-item"
-										href="javascript:"
-										@click.capture.stop.prevent="toggleAvoid(avoid)"
-									>
-										<Icon :icon="decodedMode.avoid.includes(avoid) ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{constants.avoidText[avoid]}}
-									</a>
-								</li>
+							<template v-for="(pText, p) in constants.preferenceText" :key="p">
+								<template v-if="decodedMode.mode">
+									<li class="column">
+										<a
+											class="dropdown-item"
+											href="javascript:"
+											@click.capture.stop.prevent="decodedMode.preference = p"
+										>
+											<Icon :icon="decodedMode.preference == p ? 'radio-checked' : 'radio-unchecked'"></Icon> {{pText}}
+										</a>
+									</li>
+								</template>
+							</template>
+
+							<li><hr class="dropdown-divider"></li>
+
+							<template v-for="avoid in constants.avoid" :key="avoid">
+								<template v-if="constants.avoidAllowed[avoid](decodedMode.mode, decodedMode.type)">
+									<li class="column">
+										<a
+											class="dropdown-item"
+											href="javascript:"
+											@click.capture.stop.prevent="toggleAvoid(avoid)"
+										>
+											<Icon :icon="decodedMode.avoid.includes(avoid) ? 'checkbox-checked' : 'checkbox-unchecked'"></Icon> {{constants.avoidText[avoid]}}
+										</a>
+									</li>
+								</template>
 							</template>
 						</template>
 					</template>

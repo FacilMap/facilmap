@@ -57,7 +57,6 @@
 	});
 
 	function handleTouched() {
-		console.log("touch");
 		validation.touch();
 	}
 
@@ -83,10 +82,6 @@
 			inputRef: (ref: Element | ComponentPublicInstance | null) => void;
 		}): any;
 	}>();
-
-	watchEffect(() => {
-		console.log(validation.showStatus);
-	});
 </script>
 
 <template>

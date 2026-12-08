@@ -97,3 +97,22 @@ export type DeepReadonly<T> = T extends Builtin ? T : T extends Map<infer K, inf
 } : Readonly<T>;
 
 export type DistributiveOmit<T, K extends keyof any> = T extends any ? Omit<T, K> : never;
+
+export function getNoDuplicateNames<P extends string | number>(property: P, message: string): (items: Array<Record<P, string>>, ctx: z.RefinementCtx) => void {
+	return (items, ctx) => {
+		const names: Record<string, number> = {};
+		for (const item of items) {
+			names[item[property]] = (names[item[property]] ?? 0) + 1;
+		}
+
+		for (let i = 0; i < items.length; i++) {
+			if (names[items[i][property]] > 1) {
+				ctx.addIssue({
+					code: z.ZodIssueCode.custom,
+					message,
+					path: [i, property]
+				});
+			}
+		}
+	};
+}

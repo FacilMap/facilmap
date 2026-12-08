@@ -1,5 +1,5 @@
 import { DataTypes, type InferAttributes, type InferCreationAttributes, Model, Op, Sequelize, type ForeignKey } from "sequelize";
-import type { CRU, CustomFunction, FindMapsQuery, FindMapsResult, MapData, MapId, PagedResults, RouteFormula } from "facilmap-types";
+import type { BRouterProfile, CRU, CustomFunction, FindMapsQuery, FindMapsResult, MapData, MapId, PagedResults, RouteFormula } from "facilmap-types";
 import Database from "./database.js";
 import { createModel } from "./helpers.js";
 import type { ViewModel } from "./view.js";
@@ -19,6 +19,7 @@ export interface MapModel extends Model<InferAttributes<MapModel>, InferCreation
 	legend2: string;
 	customFunctions: CustomFunction[];
 	routeFormulas: RouteFormula[];
+	brouterProfiles: BRouterProfile[];
 	defaultViewId: ForeignKey<ViewModel["id"]> | null
 	toJSON: () => RawMapData;
 };
@@ -71,6 +72,17 @@ export default class DatabaseMaps {
 					this.setDataValue("routeFormulas", v != null ? JSON.stringify(v) as any : v);
 				}
 			},
+			brouterProfiles: {
+				type: DataTypes.TEXT,
+				allowNull: false,
+				get: function(this: MapModel) {
+					const brouterProfiles = this.getDataValue("brouterProfiles") as any as string; // https://github.com/sequelize/sequelize/issues/11558
+					return brouterProfiles != null ? JSON.parse(brouterProfiles) : brouterProfiles;
+				},
+				set: function(this: MapModel, v: BRouterProfile[]) {
+					this.setDataValue("brouterProfiles", v != null ? JSON.stringify(v) as any : v);
+				}
+			}
 		}, {
 			sequelize: this._db._conn,
 			modelName: "Map"

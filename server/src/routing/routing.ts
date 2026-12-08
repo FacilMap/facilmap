@@ -1,9 +1,11 @@
 import { calculateBbox, isInBbox } from "../utils/geo.js";
-import type { Bbox, BboxWithZoom, CRU, Line, Point, Route, RouteInfo, RouteMode, TrackPoint } from "facilmap-types";
-import { decodeRouteMode, calculateDistance, round, isSimpleRoute } from "facilmap-utils";
+import type { Bbox, BboxWithZoom, BRouterProfile, CRU, Line, Point, Route, RouteInfo, RouteMode, TrackPoint } from "facilmap-types";
+import { decodeRouteMode, calculateDistance, round, isSimpleRoute, isBRouterRouteMode, getBRouterCustomProfileName } from "facilmap-utils";
 import { calculateOSRMRoute } from "./osrm.js";
 import { calculateORSRoute, getMaximumDistanceBetweenRoutePoints } from "./ors.js";
 import config from "../config.js";
+import { calculateBRouterRoute } from "./brouter.js";
+import { getI18n } from "../i18n.js";
 
 // The OpenLayers resolution for zoom level 1 is 0.7031249999891753
 // and for zoom level 20 0.0000013411044763239684
@@ -16,25 +18,37 @@ export type RawRouteInfo = Omit<RouteInfo, "trackPoints" | keyof Bbox> & {
 	trackPoints: Array<Point & { ele?: number }>;
 }
 
-export async function calculateRoute(routePoints: Point[], encodedMode: RouteMode | undefined): Promise<RouteInfo> {
+export async function calculateRoute(routePoints: Point[], encodedMode: RouteMode | undefined, getBRouterProfiles: () => Promise<BRouterProfile[]>): Promise<RouteInfo> {
 	const decodedMode = decodeRouteMode(encodedMode);
-
-	const simple = (!config.mapboxToken && config.orsToken) ? false : isSimpleRoute(decodedMode);
 
 	let route: RawRouteInfo | undefined;
 
-	if (simple) {
-		route = await calculateOSRMRoute(routePoints, decodedMode.mode);
-	}
+	if (isBRouterRouteMode(decodedMode.mode)) {
+		const brouterProfiles = await getBRouterProfiles();
+		const profileName = getBRouterCustomProfileName(decodedMode.mode);
+		const profile = brouterProfiles.find((p) => p.name === profileName);
 
-	if(!simple) {
-		if(route) {
-			// The distances between the current route points exceed the maximum for ORS, so we pick new
-			// route points from the route calculated by OSRM
-			routePoints = _getTrackPointsFromTrack(route.trackPoints, getMaximumDistanceBetweenRoutePoints(decodedMode));
+		if (!profile) {
+			throw new Error(getI18n().t("routing.brouter-profile-not-found-error", { name: profileName }));
 		}
 
-		route = await calculateORSRoute(routePoints, decodedMode);
+		route = await calculateBRouterRoute(routePoints, profile.code);
+	} else {
+		const simple = (!config.mapboxToken && config.orsToken) ? false : isSimpleRoute(decodedMode);
+
+		if (simple) {
+			route = await calculateOSRMRoute(routePoints, decodedMode.mode);
+		}
+
+		if(!simple) {
+			if(route) {
+				// The distances between the current route points exceed the maximum for ORS, so we pick new
+				// route points from the route calculated by OSRM
+				routePoints = _getTrackPointsFromTrack(route.trackPoints, getMaximumDistanceBetweenRoutePoints(decodedMode));
+			}
+
+			route = await calculateORSRoute(routePoints, decodedMode);
+		}
 	}
 
 	route!.distance = round(route!.distance, 2);
@@ -50,7 +64,7 @@ export async function calculateRoute(routePoints: Point[], encodedMode: RouteMod
 	} as RouteInfo;
 }
 
-export async function calculateRouteForLine(line: Pick<Line<CRU.CREATE_VALIDATED>, 'mode' | 'routePoints' | 'trackPoints'>, trackPointsFromRoute?: Route): Promise<RouteInfo> {
+export async function calculateRouteForLine(line: Pick<Line<CRU.CREATE_VALIDATED>, 'mode' | 'routePoints' | 'trackPoints'>, getBRouterProfiles: () => Promise<BRouterProfile[]>, trackPointsFromRoute?: Route): Promise<RouteInfo> {
 	const result: Partial<RouteInfo> = {};
 
 	if(trackPointsFromRoute) {
@@ -76,7 +90,7 @@ export async function calculateRouteForLine(line: Pick<Line<CRU.CREATE_VALIDATED
 
 		result.trackPoints = line.trackPoints as TrackPoint[];
 	} else if(line.routePoints && line.routePoints.length >= 2 && line.mode != "track" && decodeRouteMode(line.mode).mode) {
-		const routeData = await calculateRoute(line.routePoints, line.mode);
+		const routeData = await calculateRoute(line.routePoints, line.mode, getBRouterProfiles);
 		result.distance = routeData.distance;
 		result.time = routeData.time;
 		result.ascent = routeData.ascent;

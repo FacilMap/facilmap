@@ -411,6 +411,10 @@ export default class DatabaseMigrations {
 						await queryInterface.bulkUpdate(model.getTableName(), {
 							routeFormulas: []
 						}, {});
+					} else if (table === 'Map' && attribute === 'brouterProfiles') {
+						await queryInterface.bulkUpdate(model.getTableName(), {
+							brouterProfiles: []
+						}, {});
 					}
 				}
 			}

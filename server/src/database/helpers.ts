@@ -131,7 +131,7 @@ export default class DatabaseHelpers {
 			const type = types[object.typeId];
 
 			if (type.type === "line") {
-				await this._db.lines._updateLine(object as Line, {}, type, true);
+				await this._db.lines._updateLine(mapId, object as Line, {}, type, true);
 			} else {
 				await this._db.markers._updateMarker(object as Marker, {}, type, true);
 			}

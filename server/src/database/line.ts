@@ -225,7 +225,10 @@ export default class DatabaseLines {
 
 		const resolvedData = resolveCreateLine(data, type);
 
-		const { trackPoints, ...routeInfo } = await calculateRouteForLine(resolvedData, trackPointsFromRoute);
+		const { trackPoints, ...routeInfo } = await calculateRouteForLine(resolvedData, async () => {
+			const mapData = await this._db.maps.getMapData(mapId);
+			return mapData?.brouterProfiles ?? [];
+		}, trackPointsFromRoute);
 
 		const createdLine = await this._db.helpers._createMapObject<Line>("Line", mapId, omit({ ...resolvedData, ...routeInfo }, "trackPoints" /* Part of data if mode is track */));
 
@@ -240,10 +243,10 @@ export default class DatabaseLines {
 	async updateLine(mapId: MapId, lineId: ID, data: Line<CRU.UPDATE_VALIDATED>, noHistory?: boolean, trackPointsFromRoute?: Route): Promise<Line> {
 		const originalLine = await this.getLine(mapId, lineId);
 		const newType = await this._db.types.getType(mapId, data.typeId ?? originalLine.typeId);
-		return await this._updateLine(originalLine, data, newType, noHistory, trackPointsFromRoute);
+		return await this._updateLine(mapId, originalLine, data, newType, noHistory, trackPointsFromRoute);
 	}
 
-	async _updateLine(originalLine: Line, data: Line<CRU.UPDATE_VALIDATED>, newType: Type, noHistory?: boolean, trackPointsFromRoute?: Route): Promise<Line> {
+	async _updateLine(mapId: MapId, originalLine: Line, data: Line<CRU.UPDATE_VALIDATED>, newType: Type, noHistory?: boolean, trackPointsFromRoute?: Route): Promise<Line> {
 		if (newType.type !== "line") {
 			throw new Error(getI18n().t("database.cannot-use-type-for-line-error", { type: newType.type }));
 		}
@@ -252,7 +255,10 @@ export default class DatabaseLines {
 
 		let routeInfo: RouteInfo | undefined;
 		if((update.mode == "track" && update.trackPoints) || (update.routePoints && !isEqual(update.routePoints, originalLine.routePoints)) || (update.mode != null && update.mode != originalLine.mode))
-			routeInfo = await calculateRouteForLine({ ...originalLine, ...update }, trackPointsFromRoute);
+			routeInfo = await calculateRouteForLine({ ...originalLine, ...update }, async () => {
+			const mapData = await this._db.maps.getMapData(mapId);
+			return mapData?.brouterProfiles ?? [];
+		}, trackPointsFromRoute);
 
 		Object.assign(update, mapValues(routeInfo, (val) => val == null ? null : val)); // Use null instead of undefined
 		delete update.trackPoints; // They came if mode is track
