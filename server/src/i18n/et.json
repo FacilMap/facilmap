@@ -55,6 +55,7 @@
         "mapbox-token-warning": "Ühtegi Mapboxi tunnusluba pole seadistatud. Palu peakasutajat et ta seadistaks config.env failis MAPBOX_TOKEN keskkonnamuutuja.",
         "ors-token-warning": "Ühtegi ORS-i tunnusluba pole seadistatud. Palu peakasutajat et ta seadistaks config.env failis ORS_TOKEN keskkonnamuutuja.",
         "too-much-distance-error": "Kahe teekonnapunkti vahemaa on liiga suur. Palun lisa veel teekonnapunkte.",
-        "invalid-response-error": "Vigane vastus ruutinguserverist."
+        "invalid-response-error": "Vigane vastus ruutinguserverist.",
+        "brouter-profile-not-found-error": "BRouteri profiili „{{name}}“ ei leidu."
     }
 }
