@@ -1,6 +1,6 @@
 import { generateRandomId, promiseProps } from "../utils/utils.js";
 import { DataTypes, Op, Utils, col, fn } from "sequelize";
-import { cloneDeep, isEqual } from "lodash-es";
+import { cloneDeep, isEqual, omit } from "lodash-es";
 import Database from "./database.js";
 import type { MapModel } from "./map.js";
 import type { LinePointModel } from "./line.js";
@@ -401,20 +401,25 @@ export default class DatabaseMigrations {
 			for(const attribute in rawAttributes) {
 				if((rawAttributes[attribute].type as any).key !== DataTypes.VIRTUAL.key && !attributes[attribute] && !exempt.some((e) => e[0] == table && e[1] == attribute)) {
 					console.log(`DB migration: Add column ${model.getTableName() as string}.${attribute}`);
-					await queryInterface.addColumn(model.getTableName(), attribute, rawAttributes[attribute]);
 
-					if (table === 'Map' && attribute === 'customFunctions') {
-						await queryInterface.bulkUpdate(model.getTableName(), {
-							customFunctions: []
-						}, {});
-					} else if (table === 'Map' && attribute === 'routeFormulas') {
-						await queryInterface.bulkUpdate(model.getTableName(), {
-							routeFormulas: []
-						}, {});
-					} else if (table === 'Map' && attribute === 'brouterProfiles') {
-						await queryInterface.bulkUpdate(model.getTableName(), {
-							brouterProfiles: []
-						}, {});
+					if (table === 'Map' && ["customFunctions", "routeFormulas", "brouterProfiles"].includes(attribute)) {
+						// Postgres requires a default value when creating NOT NULL columns
+						await queryInterface.addColumn(model.getTableName(), attribute, {
+							...omit(rawAttributes[attribute], ["get", "set"]),
+							defaultValue: "[]"
+						});
+
+						const newAttributes = await queryInterface.describeTable(model.getTableName());
+						if (newAttributes[attribute].defaultValue == null) {
+							// Sequelize does not apply default value for TEXT columns when using MySQL
+							await queryInterface.bulkUpdate(model.getTableName(), {
+								[attribute]: "[]"
+							}, {});
+						}
+
+						await queryInterface.changeColumn(model.getTableName(), attribute, rawAttributes[attribute]);
+					} else {
+						await queryInterface.addColumn(model.getTableName(), attribute, rawAttributes[attribute]);
 					}
 				}
 			}
