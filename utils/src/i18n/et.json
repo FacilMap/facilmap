@@ -54,6 +54,7 @@
         "query-by-bicycle": "jalgrattaga",
         "query-by-wheelchair": "ratastooliga",
         "query-by-foot": "jalgsi|kõndides",
-        "query-by-straight": "linnulennult|otse|helikopteriga"
+        "query-by-straight": "linnulennult|otse|helikopteriga",
+        "format-by-brouter": "kasutusel on „{{name}}“"
     }
 }

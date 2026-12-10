@@ -349,7 +349,8 @@
         "field-default-value": "Vaikimisi väärtus",
         "field-type-input": "Tekstiväli",
         "field-type-textarea": "Tekstiala",
-        "default-colour": "Vaikimisi värv"
+        "default-colour": "Vaikimisi värv",
+        "legend": "Kaardilegend"
     },
     "field-type-picker": {
         "dropdown": "Rippmenüü",
@@ -390,7 +391,27 @@
         "surface-wood": "Puit",
         "surface-compacted-gravel": "Tihendatud kruus",
         "surface-fine-gravel": "Peenkruus",
-        "surface-gravel": "Kruus"
+        "surface-gravel": "Kruus",
+        "tollway-yes": "Tasuline kiirtee",
+        "surface-grass": "Muru",
+        "elevation": "Kõrgus",
+        "surface-ground": "Maapind",
+        "surface": "Teepind",
+        "surface-dirt": "Muld",
+        "surface-ice": "Jää",
+        "surface-paving-stones": "Sillutuskivid",
+        "surface-sand": "Liiv",
+        "surface-woodchips": "Puiduhake",
+        "surface-grass-paver": "Murukivi",
+        "tollways": "Tasulised kiirteed",
+        "access-destination": "Liikumaks sihtkohta",
+        "access-private": "Vaid erakasutuseks",
+        "access-permissive": "Lubatud, kui omanik ei keela",
+        "access-yes": "Jah",
+        "access-no": "Ei",
+        "roadaccessrestrictions": "Ligipääsupiirangud",
+        "access-customers": "Ainult klientidele",
+        "access-delivery": "Kaupade kohaletoimetamiseks"
     },
     "export-dropdown": {
         "button-label": "Ekspordi",
@@ -399,5 +420,137 @@
     "edit-type-formula-dialog": {
         "title": "Muuda valemit",
         "ok-button": "Sobib"
+    },
+    "line-info": {
+        "delete-line-ok": "Kustuta",
+        "move-line-finish": "Lõpeta",
+        "actions": "Tegevused",
+        "distance": "Vahemaa",
+        "move-line-cancel": "Katkesta"
+    },
+    "open-map-dialog": {
+        "open-map-by-id-button": "Ava",
+        "search-alt": "Otsi",
+        "name": "Nimi",
+        "open-map-by-search-button": "Ava"
+    },
+    "share-dialog": {
+        "show-locate": "Asukoht",
+        "embed": "Lõimi",
+        "type-write": "Kirjutatav",
+        "show-toolbox": "Tarvikukomplekt",
+        "show-legend": "Kaardilegend",
+        "settings": "Seadistused",
+        "title": "Jaga"
+    },
+    "manage-types-dialog": {
+        "edit-button": "Muuda",
+        "delete-ok": "Kustuta",
+        "delete-button": "Kustuta",
+        "reorder-alt": "Muuda järjestust"
+    },
+    "manage-views-dialog": {
+        "delete-view-ok": "Kustuta"
+    },
+    "route-mode": {
+        "fastest": "Kiireim",
+        "bicycle": "Jalgratas",
+        "pedestrian-alt": "Jalgsi",
+        "straight-alt": "Otse",
+        "shortest": "Lühim"
+    },
+    "legend-content": {
+        "cobblestone-cobblestone-label": "Munakivid",
+        "cobblestone": "Munakivid",
+        "cycling-restrictions-allowed-label": "Lubatud",
+        "public-transportation-bus-label": "Buss",
+        "public-transportation-tram-label": "Tramm/monorelsstee/köisraudtee",
+        "public-transportation-metro-label": "Metroo",
+        "public-transportation-train-label": "Rong",
+        "public-transportation-trolleybus-label": "Trollibuss",
+        "public-transportation-ferry-label": "Praam"
+    },
+    "manage-bookmarks-dialog": {
+        "reorder-alt": "Muuda järjestust",
+        "delete": "Kustuta",
+        "name": "Nimi"
+    },
+    "search-box": {
+        "close-alt": "Sulge"
+    },
+    "map-settings-dialog": {
+        "brouter-profile-profile": "Profiil",
+        "brouter-profile-delete": "Kustuta",
+        "custom-function-formula": "Valem",
+        "custom-function-delete": "Kustuta",
+        "route-formula-name": "Nimi",
+        "delete-code": "KUSTUTA",
+        "brouter-profile-name": "Nimi",
+        "custom-function-name": "Nimi",
+        "custom-function-reorder": "Muuda järjestust"
+    },
+    "route-form": {
+        "remove-destination-alt": "Eemalda",
+        "reorder-alt": "Muuda järjestust",
+        "from-placeholder": "Lähtekoht",
+        "to-placeholder": "Sihtkoht",
+        "add-destination-alt": "Lisa",
+        "clear-route-alt": "Tühjenda"
+    },
+    "icon-picker": {
+        "filter-placeholder": "Filtreeri"
+    },
+    "modal-dialog": {
+        "save": "Salvesta",
+        "cancel": "Katkesta",
+        "close": "Sulge"
+    },
+    "history-utils": {
+        "description-interpolation-quotedName": "„{{name}}“",
+        "revert-delete": "Taasta",
+        "revert-delete-button": "Taasta",
+        "revert-update-button": "Pööra tagasi",
+        "revert-update": "Pööra tagasi",
+        "revert-create-button": "Kustuta"
+    },
+    "hybrid-popover": {
+        "ok-label": "Sobib",
+        "close-label": "Sulge"
+    },
+    "save-view-dialog": {
+        "pois": "Huvipunktid",
+        "overlays-joiner": ", ",
+        "name": "Nimi",
+        "empty": "-"
+    },
+    "results": {
+        "zoom-alt": "Suumi"
+    },
+    "overpass-multiple-info": {
+        "details": "Üksikasjad",
+        "zoom": "Suumi"
+    },
+    "file-results": {
+        "add-view-alt": "Lisa",
+        "markers-lines": "Markerid/jooned",
+        "types": "Tüübid"
+    },
+    "overpass-form": {
+        "filter": "Filtreeri…"
+    },
+    "history-dialog": {
+        "diff-before": "Pärast",
+        "diff-field": "Väli",
+        "restore": "Taasta",
+        "action": "Tegevus",
+        "date": "Kuupäev",
+        "title": "Ajalugu"
+    },
+    "marker-info": {
+        "actions": "Tegevused",
+        "delete": "Kustuta"
+    },
+    "multiple-info": {
+        "delete": "Kustuta"
     }
 }
