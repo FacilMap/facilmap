@@ -8,6 +8,7 @@ import { exportGeoJson } from "./export/geojson.js";
 import { exportGpx, exportGpxZip } from "./export/gpx.js";
 import domainMiddleware from "express-domain-middleware";
 import { Readable, Writable } from "stream";
+import { pipeline } from "stream/promises";
 import { getOembedJson, getOpensearchXml, getPwaManifest, getStaticFrontendMiddleware, renderMap, type RenderMapParams } from "./frontend";
 import { getSafeFilename, normalizeMapName, parseMapUrl } from "facilmap-utils";
 import { paths } from "facilmap-frontend/build.js";
@@ -218,7 +219,7 @@ export async function initWebserver(database: Database, port: number, host?: str
 		res.attachment(mapData.name.replace(/[\\/:*?"<>|]+/g, '_') + ".geojson");
 
 		const result = exportGeoJson(database, req.params.mapId, query.filter);
-		Readable.fromWeb(result).pipe(res);
+		await pipeline(Readable.fromWeb(result), res);
 	});
 
 	app.get("/:mapId/csv/:typeId", async (req: Request<{ mapId: string; typeId: string }>, res: Response<string>) => {
@@ -243,7 +244,7 @@ export async function initWebserver(database: Database, port: number, host?: str
 			query.filter,
 			query.hide ? query.hide.split(',') : []
 		);
-		Readable.fromWeb(result).pipe(res);
+		await pipeline(Readable.fromWeb(result), res);
 	});
 
 	const server = createServer(app);
