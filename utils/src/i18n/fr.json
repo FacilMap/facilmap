@@ -24,6 +24,15 @@
         "distance-km": "{{distance}} km",
         "elevation-ft": "{{elevation}} pieds",
         "elevation-m": "{{elevation}} m",
-        "distance-mi": "{{distance}} mille(s)"
+        "distance-mi": "{{distance}} mille(s)",
+        "marker-type-name": "Marqueur",
+        "line-type-name": "Ligne"
+    },
+    "objects": {
+        "untitled-marker": "Marqueur sans titre",
+        "untitled-line": "Ligne sans titre"
+    },
+    "maps": {
+        "unnamed-map": "Carte sans nom"
     }
 }
