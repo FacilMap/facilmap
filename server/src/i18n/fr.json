@@ -1,1 +1,7 @@
-{}
+{
+    "map-not-found-error": "La carte {{mapId}} est introuvable.",
+    "database": {
+        "type-not-found-error": "Le type {{typeId}} n'existe pas.",
+        "route-points-less-than-two-points-error": "Une ligne ne peut pas avoir moins de deux points d'itinéraire."
+    }
+}

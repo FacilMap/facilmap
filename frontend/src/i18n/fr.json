@@ -16,7 +16,8 @@
         "help-text": "Si vous avez une question, merci de consulter la {{documentation}}, poser une question dans la {{discussions}} ou poser une question dans le{{chat}}.",
         "license-text-license": "Licence publique générale GNU Affero, version 3",
         "help-text-chat": "Conversation sur Matrix",
-        "programs-libraries": "Programmes/Bibliothèques"
+        "programs-libraries": "Programmes/Bibliothèques",
+        "header": "Bienvenue dans {{appName}} !"
     },
     "add": {
         "hidden-objects-added-title": "{{count}} objets ajoutés",
@@ -40,7 +41,10 @@
         "disconnected-header": "Déconnecté",
         "disconnected": "Connexion perdue avec le serveur. Nouvelle tentative en cours…",
         "loading-map-header": "Chargement en cours",
-        "loading-map": "Chargement de la carte…"
+        "loading-map": "Chargement de la carte…",
+        "connecting-header": "Connexion",
+        "connecting": "Connexion au serveur…",
+        "map-deleted-header": "Carte supprimée"
     },
     "add-to-map-dropdown": {
         "fallback-label": "Ajouter à la carte",
@@ -56,5 +60,8 @@
     },
     "changeset-results": {
         "created": "Heure de création"
+    },
+    "click-marker-tab": {
+        "look-up-error": "Erreur lors de la recherche du point"
     }
 }
