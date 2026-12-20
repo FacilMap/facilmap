@@ -387,6 +387,20 @@
         "export-copied-message": "{{format}} エクスポートはクリップボードにコピーされました。",
         "title": "コラボレーションマップをエクスポート",
         "introduction": "ここでマップをエクスポートして、別のアプリ、別のデバイス、または別の共同マップに転送します。",
-        "format": "フォーマット"
+        "format": "フォーマット",
+        "gpx-explanation": "{{gpx}}ファイルを使えば、マップデータをOsmAndやGarminなどのナビアプリやルートプランニングソフト、デバイスに読み込ませることができます。マーカーやルートの名前や説明文はそのまま引き継がれますが、スタイル設定（OsmAndが対応している一部の基本属性を除き）は引き継がれません。",
+        "gpx-explanation-interpolation-gpx": "GPX",
+        "geojson-explanation": "{{geojson}} ファイルを使えば、マップの完全なバックアップやコピーを作れます。マップの設定、ビュー、種別、マーカー、ライン、それらに紐づくすべてのデータ属性が含まれています。GeoJSON のバックアップを復元したり、マップのコピーを作りたいときは、ファイルを FacilMap に再度インポートするだけです。",
+        "geojson-explanation-interpolation-geojson": "GeoJSON",
+        "html-explanation": "{{html}} ファイルはどのウェブブラウザでも開くことができます。マップを HTML 形式でエクスポートすると、すべてのマーカーとラインのデータ属性のみが含まれたテーブルとして表示されます。このテーブルは、コピー＆ペーストでスプレッドシートアプリケーションに貼り付けて、さらに加工することもできます。",
+        "html-explanation-interpolation-html": "HTML",
+        "csv-explanation": "{{csv}}ファイルは、ほとんどの表計算ソフトで読み込めます。1つのマーカーまたはラインのデータ属性のみを含みます。",
+        "csv-explanation-interpolation-csv": "CSV",
+        "export-method": "エクスポート方法",
+        "route-type": "ルートタイプ",
+        "track-explanation": "{{track}} は、マップ上に表示されているとおりにあなたのラインをそのままエクスポートします。",
+        "track-explanation-interpolation-track": "追跡ポイント",
+        "track-zip-explanation": "{{trackZip}} は、すべてのマーカーを含む1つのGPXファイルと、各ラインごとに1つのGPXファイルを含むZIPファイルを作成します。これは、ファイルごとに1種類のラインスタイルしかサポートしていないOsmAndなどのアプリで、より適切に動作します。",
+        "track-zip-explanation-interpolation-trackZip": "追跡ポイント、1行に 1 つのファイル (ZIP ファイル)"
     }
 }
