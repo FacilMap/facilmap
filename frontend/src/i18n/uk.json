@@ -22,7 +22,23 @@
         "attribution-osm-contributors": "Учасники OSM",
         "programs-libraries": "Програми/бібліотеки",
         "icons": "Іконки",
-        "map-data-pois": "Точки інтересу"
+        "map-data-pois": "Точки інтересу",
+        "introduction": "FacilMap — це універсальна онлайн-карта з відкритим вихідним кодом, яка забезпечує конфіденційність, яка поєднує різні сервіси на основі OpenStreetMap і дозволяє легко знаходити місця, планувати подорожі та додавати позначки, лінії та маршрути на власні карти за допомогою живої співпраці.",
+        "start-header": "Почніть роботу",
+        "start-explore": "**Досліджуйте** місця, маршрути та визначні пам’ятки спільноти.",
+        "start-create": "**Створіть** власну карту. Додайте власні маркери, лінії та маршрути.",
+        "start-share": "**Поділіться** приватними посиланнями з друзями або опублікуйте для всіх.",
+        "help-header": "Отримати допомогу",
+        "news-header": "Що нового",
+        "map-data-geoip": "GeoIP",
+        "help-documentation": "Документація",
+        "help-issues": "Повідомте про проблему",
+        "help-questions": "Задайте питання",
+        "help-chat": "Приєднуйтесь до нашого чату",
+        "donate-introduction": "FacilMap — це некомерційний безкоштовний проект із відкритим кодом, розроблений [Candid Dauth](https://github.com/cdauth). Ви можете додавати код, покращувати документацію, висловлювати ідеї на [GitHub](https://github.com/FacilMap/facilmap/issues) або робити фінансові внески.",
+        "donate-more-options": "Додаткові опції",
+        "news-show-more": "Показати старі новини",
+        "news-hide-more": "Приховати старі новини"
     },
     "add": {
         "hidden-markers-added-title_one": "Маркер додано",
@@ -208,6 +224,17 @@
         "icon-description": "Значок маркера",
         "shape-description": "Форма маркера",
         "ele-description": "Висота маркера",
-        "mode-description": "Режим лінійного маршруту ({{straight}} / {{car}} / {{bicycle}} / {{pedestrian}} / {{track}})"
+        "mode-description": "Режим лінійного маршруту ({{straight}} / {{car}} / {{bicycle}} / {{pedestrian}} / {{track}})",
+        "width-description": "Ширина лінії",
+        "stroke-description": "Штрихова лінія ({{solid}} (solid) / {{dashed}} / {{dotted}})",
+        "distance-description": "Відстань по лінії в кілометрах",
+        "time-description": "Час проходження лінії в секундах",
+        "ascent-descent-description": "Загальний підйом/падіння лінії",
+        "routePoints-description": "Координати точки лінії",
+        "number": "Номер",
+        "number-description": "Числове значення",
+        "text-description": "Текстове значення",
+        "plus-description-1": "Додавання (якщо всі значення є числами) або конкатенація рядків.",
+        "plus-description-2": "Використовуйте {{code}} для перетворення рядків у числа."
     }
 }
