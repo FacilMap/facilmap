@@ -1,1 +1,60 @@
-{}
+{
+    "elevation": {
+        "http-error": "La ricerca delle altitudini non è riuscita: stato {{status}}."
+    },
+    "format": {
+        "marker-type-name": "segnaposto",
+        "line-type-name": "linea",
+        "description-field-name": "descrizione",
+        "unnamed-poi": "punto di interesse senza nome",
+        "time": "{{hours}}:{{minutes}} h",
+        "route-time": "{{time}} {{mode}}",
+        "distance-km": "{{distance}} km",
+        "distance-mi": "{{distance}} mi",
+        "elevation-m": "{{elevation}} m",
+        "elevation-ft": "{{elevation}} ft"
+    },
+    "objects": {
+        "untitled-marker": "segnaposto senza titolo",
+        "untitled-line": "linea senza titolo"
+    },
+    "maps": {
+        "unnamed-map": "mappa senza nome",
+        "page-title": "{{mapName}} – {{appName}}",
+        "fallback-page-description": "Una mappa completa basata su OpenStreetMap, sulla quale è possibile aggiungere segnaposti e linee collaborando in tempo reale."
+    },
+    "routing": {
+        "format-by-brouter": "con {{name}}",
+        "format-by-hgv": "con mezzo pesante",
+        "format-by-car": "in auto",
+        "format-by-road-bike": "in bici da strada",
+        "format-by-mountain-bike": "in mountain bike",
+        "format-by-electric-bike": "in bicicletta elettrica",
+        "format-by-bicycle": "in bicicletta",
+        "format-by-wheelchair": "in sedia a rotelle",
+        "format-by-foot": "a piedi",
+        "query-from": "da",
+        "query-to": "a",
+        "query-via": "via",
+        "query-by-hgv": "con mezzo pesante",
+        "query-by-car": "in auto",
+        "query-by-road-bike": "in bici da strada",
+        "query-by-mountain-bike": "in mountain bike",
+        "query-by-electric-bike": "in bicicletta elettrica",
+        "query-by-bicycle": "in bicicletta|in bici",
+        "query-by-wheelchair": "in sedia a rotelle",
+        "query-by-foot": "a piedi|camminando",
+        "query-by-straight": "in linea retta|in elicottero"
+    },
+    "search": {
+        "http-error": "La ricerca non è riuscita: stato {{status}}."
+    },
+    "utils": {
+        "node": "nodo {{id}}",
+        "way": "tracciato {{id}}",
+        "relation": "relazione {{id}}",
+        "feature-with-name-role": "{{feature}} ({{name}}, ruolo: {{role}})",
+        "feature-with-name": "{{feature}} ({{name}})",
+        "feature-with-role": "{{feature}} (ruolo: {{role}})"
+    }
+}
