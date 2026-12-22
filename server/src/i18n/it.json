@@ -1,1 +1,61 @@
-{}
+{
+    "map-not-found-error": "Non è stata trovata la mappa {{mapId}}.",
+    "map-read-not-found-error": "Non è stata trovata la mappa con ID di sola lettura {{mapId}}.",
+    "database": {
+        "type-not-found-error": "Il tipo {{typeId}} non esiste.",
+        "object-not-found-in-map-error": "Non è stato trovato {{type}} {{id}} della mappa {{mapId}}.",
+        "old-map-data-not-available-error": "I dati precedenti della mappa non sono disponibili.",
+        "unknown-type-error": "Tipo sconosciuto \"{{type}}\".",
+        "route-points-not-an-array-error": "routePoints non è un array",
+        "route-points-less-than-two-points-error": "Una linea non può avere meno di due punti percorso.",
+        "cannot-use-type-for-line-error": "Non è possibile usare il tipo {{type}} per una linea.",
+        "cannot-use-type-for-marker-error": "Non è possibile usare il tipo {{type}} per un segnaposto.",
+        "unique-map-ids-error": "Gli ID di sola lettura, lettura e scrittura e amministratore devono essere diversi tra loro.",
+        "unique-map-ids-read-write-error": "Gli ID di sola lettura e di lettura e scrittura non possono essere uguali.",
+        "unique-map-ids-read-admin-error": "Gli ID di sola lettura e amministratore non possono essere uguali.",
+        "unique-map-ids-write-admin-error": "Gli ID di lettura e scrittura e amministratore non possono essere uguali.",
+        "map-id-taken-error": "L'ID '{{id}}' è già in uso.",
+        "map-disappeared-error": "La mappa è scomparsa dopo l'aggiornamento."
+    },
+    "frontend": {
+        "requires-javascript": "{{appName}} richiede JavaScript per funzionare.",
+        "loading": "caricamento…",
+        "load-error": "Impossibile caricare {{appName}}!"
+    },
+    "routing": {
+        "brouter-profile-not-found-error": "Profilo BRouter “{{name}}” non trovato.",
+        "ors-token-warning": "Nessun token ORS configurato. Chiedi all'amministratore di impostare ORS_TOKEN nell'ambiente o in config.env.",
+        "too-much-distance-error": "Distanza eccessiva tra i punti percorso. Prova ad aggiungere alcuni punti intermedi.",
+        "invalid-response-error": "Risposta non valida dal server di calcolo dei percorsi.",
+        "mapbox-token-warning": "Nessun token Mapbox configurato. Chiedi all'amministratore di impostare MAPBOX_TOKEN nell'ambiente o in config.env.",
+        "mapbox-error": "Impossibile calcolare il percorso ({{code}})."
+    },
+    "socket": {
+        "only-in-admin-error": "Disponibile solo in modalità amministratore.",
+        "only-in-write-error": "Disponibile solo in modalità scrittura.",
+        "map-id-set-error": "ID della mappa già impostato.",
+        "map-not-exist-error": "Questa mappa non esiste.",
+        "map-already-loaded-error": "Mappa già caricata.",
+        "no-map-open-error": "Nessuna mappa aperta.",
+        "unknown-format-error": "formato sconosciuto",
+        "route-not-available-error": "Percorso non disponibile.",
+        "route-name": "percorso FacilMap",
+        "already-listening-to-history-error": "Aggiornamenti della cronologia già in ascolto.",
+        "not-listening-to-history-error": "Aggiornamenti della cronologia non in ascolto.",
+        "admin-revert-error": "Questo tipo di modifica può essere annullato solo in modalità amministratore."
+    },
+    "search": {
+        "url-request-error": "La richiesta a \"{{url}}\" non è riuscita: stato {{status}}.",
+        "url-response-error": "Risposta non valida dal server.",
+        "url-unknown-format-error": "Formato file sconosciuto."
+    },
+    "tabular": {
+        "field-name": "nome",
+        "field-position": "posizione",
+        "field-distance": "distanza",
+        "field-time": "tempo"
+    },
+    "webserver": {
+        "map-not-found-error": "Non è stata trovata la mappa con ID {{mapId}}."
+    }
+}
