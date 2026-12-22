@@ -989,7 +989,7 @@
         "reorder-alt": "riordina",
         "from-placeholder": "da",
         "to-placeholder": "a",
-        "via-placeholder": "via",
+        "via-placeholder": "passando per",
         "zoom-alt": "ingrandisci",
         "remove-destination-tooltip": "rimuovi questa destinazione",
         "remove-destination-alt": "rimuovi",
@@ -1116,7 +1116,7 @@
         "fallback-label": "ingrandisci sull'oggetto"
     },
     "links": {
-        "geo-link": "link geo:",
+        "geo-link": "geo: link",
         "openstreetmap": "OpenStreetMap",
         "openstreetmap-editor": "editor di OpenStreetMap",
         "google-maps": "Google Maps",
