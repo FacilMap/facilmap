@@ -1,0 +1,60 @@
+{
+    "elevation": {
+        "http-error": "海拔查询失败，状态码为 {{status}}。"
+    },
+    "format": {
+        "marker-type-name": "标记",
+        "line-type-name": "线",
+        "description-field-name": "描述",
+        "unnamed-poi": "未命名的兴趣点",
+        "time": "{{hours}}:{{minutes}} 小时",
+        "route-time": "{{time}} {{mode}}",
+        "distance-km": "{{distance}} 公里",
+        "distance-mi": "{{distance}} 英里",
+        "elevation-m": "{{elevation}} 米",
+        "elevation-ft": "{{elevation}} 英尺"
+    },
+    "objects": {
+        "untitled-marker": "无标题标记",
+        "untitled-line": "无标题线"
+    },
+    "maps": {
+        "unnamed-map": "未命名地图",
+        "page-title": "{{mapName}} – {{appName}}",
+        "fallback-page-description": "一款基于 OpenStreetMap、功能丰富的地图，可通过实时协作添加标记和线。"
+    },
+    "routing": {
+        "format-by-brouter": "使用 {{name}}",
+        "format-by-hgv": "乘坐重型货车",
+        "format-by-car": "驾车",
+        "format-by-road-bike": "骑公路自行车",
+        "format-by-mountain-bike": "骑山地自行车",
+        "format-by-electric-bike": "骑电动自行车",
+        "format-by-bicycle": "骑自行车",
+        "format-by-wheelchair": "使用轮椅",
+        "format-by-foot": "步行",
+        "query-from": "从",
+        "query-to": "到",
+        "query-via": "途经",
+        "query-by-hgv": "乘坐重型货车",
+        "query-by-car": "驾车",
+        "query-by-road-bike": "骑公路自行车",
+        "query-by-mountain-bike": "骑山地自行车",
+        "query-by-electric-bike": "骑电动自行车",
+        "query-by-bicycle": "骑自行车|骑车",
+        "query-by-wheelchair": "使用轮椅",
+        "query-by-foot": "步行|走路",
+        "query-by-straight": "直线|乘坐直升机"
+    },
+    "search": {
+        "http-error": "搜索失败，状态码为 {{status}}。"
+    },
+    "utils": {
+        "node": "节点 {{id}}",
+        "way": "路径 {{id}}",
+        "relation": "关系 {{id}}",
+        "feature-with-name-role": "{{feature}}（{{name}}，角色：{{role}}）",
+        "feature-with-name": "{{feature}}（{{name}}）",
+        "feature-with-role": "{{feature}}（角色：{{role}}）"
+    }
+}
