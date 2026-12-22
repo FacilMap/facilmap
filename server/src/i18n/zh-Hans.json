@@ -1,1 +1,61 @@
-{}
+{
+    "map-not-found-error": "找不到地图 {{mapId}}。",
+    "map-read-not-found-error": "找不到只读 ID 为 {{mapId}} 的地图。",
+    "database": {
+        "type-not-found-error": "类型 {{typeId}} 不存在。",
+        "object-not-found-in-map-error": "找不到地图 {{mapId}} 中的 {{type}} {{id}}。",
+        "old-map-data-not-available-error": "旧地图数据不可用。",
+        "unknown-type-error": "未知类型“{{type}}”。",
+        "route-points-not-an-array-error": "routePoints 不是数组",
+        "route-points-less-than-two-points-error": "一条线不能少于两个路线点。",
+        "cannot-use-type-for-line-error": "不能将类型 {{type}} 用于线。",
+        "cannot-use-type-for-marker-error": "不能将类型 {{type}} 用于标记。",
+        "unique-map-ids-error": "只读、读写和管理员 ID 必须互不相同。",
+        "unique-map-ids-read-write-error": "只读 ID 和读写 ID 不能相同。",
+        "unique-map-ids-read-admin-error": "只读 ID 和管理员 ID 不能相同。",
+        "unique-map-ids-write-admin-error": "读写 ID 和管理员 ID 不能相同。",
+        "map-id-taken-error": "ID '{{id}}' 已被占用。",
+        "map-disappeared-error": "更新后地图消失了。"
+    },
+    "frontend": {
+        "requires-javascript": "{{appName}} 需要 JavaScript 才能运行。",
+        "loading": "正在加载…",
+        "load-error": "无法加载 {{appName}}！"
+    },
+    "routing": {
+        "brouter-profile-not-found-error": "找不到 BRouter 配置文件“{{name}}”。",
+        "ors-token-warning": "未配置 ORS 令牌。请联系管理员在环境变量或 config.env 中设置 ORS_TOKEN。",
+        "too-much-distance-error": "路线点之间的距离过长。请考虑添加一些途经点。",
+        "invalid-response-error": "路线规划服务器返回了无效响应。",
+        "mapbox-token-warning": "未配置 Mapbox 令牌。请联系管理员在环境变量或 config.env 中设置 MAPBOX_TOKEN。",
+        "mapbox-error": "无法计算路线（{{code}}）。"
+    },
+    "socket": {
+        "only-in-admin-error": "仅在管理员模式下可用。",
+        "only-in-write-error": "仅在写入模式下可用。",
+        "map-id-set-error": "地图 ID 已设置。",
+        "map-not-exist-error": "此地图不存在。",
+        "map-already-loaded-error": "地图已加载。",
+        "no-map-open-error": "未打开地图。",
+        "unknown-format-error": "未知格式",
+        "route-not-available-error": "路线不可用。",
+        "route-name": "FacilMap 路线",
+        "already-listening-to-history-error": "已在监听历史记录。",
+        "not-listening-to-history-error": "未在监听历史记录。",
+        "admin-revert-error": "只有在管理员模式下才能撤销此类更改。"
+    },
+    "search": {
+        "url-request-error": "对“{{url}}”的请求失败，状态码为 {{status}}。",
+        "url-response-error": "服务器返回了无效响应。",
+        "url-unknown-format-error": "未知文件格式。"
+    },
+    "tabular": {
+        "field-name": "名称",
+        "field-position": "位置",
+        "field-distance": "距离",
+        "field-time": "时间"
+    },
+    "webserver": {
+        "map-not-found-error": "找不到 ID 为 {{mapId}} 的地图。"
+    }
+}
